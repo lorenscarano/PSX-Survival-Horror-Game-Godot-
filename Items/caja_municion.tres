@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dvl60mm7gqtiq"]
 
+[ext_resource type="Texture2D" uid="uid://cqx0xjk1f3l7a" path="res://Items/Iconos/municion pistola.png" id="1_oc2g8"]
 [ext_resource type="Script" uid="uid://ck3hexymsvk4k" path="res://Scripts/item_data.gd" id="1_u3jv0"]
 
 [resource]
@@ -7,4 +8,5 @@ script = ExtResource("1_u3jv0")
 nombre = "Municion 9mm"
 max_stack = 99
 description = "Caja de municiones 9mm."
+icon = ExtResource("1_oc2g8")
 metadata/_custom_type_script = "uid://ck3hexymsvk4k"

@@ -7,12 +7,9 @@ enum State {IDLE, CHASE, ATTACK, DEAD}
 @export var knockback_strength := 3.0
 @export var flash_color := Color.WHITE
 
-@onready var mesh: MeshInstance3D = $MeshInstance3D
-
 var stagger_timer := 0.0
 var knockback := Vector3.ZERO
 var flash_mat: StandardMaterial3D
-var base_color := Color.WHITE
 var flash_tween: Tween 
 
 @export var max_health := 75
@@ -25,6 +22,21 @@ var flash_tween: Tween
 @export var eye_height := -0.1
 @export var lose_interest_time := 2.0
 
+## Animaciones
+@export_group("Animaciones")
+@export var anim_idle := "Zombie Idle/mixamo_com"
+@export var anim_walk := "PSX_Infected_TukTukDriver_Rig|ZombieWalk"
+@export var anim_attack := "Zombie Attack/mixamo_com"
+@export var anim_death := "Zombie Dying/mixamo_com"
+@export var attack_hit_delay := 0.5
+
+
+@onready var model: Node3D = $PSX_Infected_TukTukDriver
+@onready var anim: AnimationPlayer = model.find_children("*", "AnimationPlayer", true, false)[0]
+
+var hit_timer := 0.0
+
+##
 var lost_sight_timer := 0.0
 var last_know_pos := Vector3.ZERO
 
@@ -47,13 +59,18 @@ func can_see_player() -> bool:
 func _ready() -> void:
 	health = max_health
 	player = get_tree().get_first_node_in_group("player") as Player
-	var src := mesh.material_override as StandardMaterial3D
-	if src == null:
-		src = mesh.get_active_material(0) as StandardMaterial3D
-	if src != null:
-		flash_mat = src.duplicate()
-		mesh.material_override = flash_mat
-		base_color = flash_mat.albedo_color
+	flash_mat = StandardMaterial3D.new()
+	flash_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	flash_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	flash_mat.albedo_color = Color(flash_color, 0.0)
+	for m in model.find_children("*", "MeshInstance3D", true, false):
+		m.material_overlay = flash_mat
+	play_anim(anim_idle)
+	
+func play_anim(nombre: String) -> void:
+	if anim.current_animation != nombre:
+		anim.play(nombre, 0.2)
+
 func take_damage(amount: int) -> void:
 	if state == State.DEAD:
 		return
@@ -72,6 +89,9 @@ func hit_react() -> void:
 		var away := global_position - player.global_position
 		away.y = 0
 		knockback = away.normalized() * knockback_strength
+	hit_timer = 0.0
+	anim.stop()
+	play_anim(anim_idle)
 	flash()
 
 func flash() -> void:
@@ -81,12 +101,13 @@ func flash() -> void:
 		flash_tween.kill()
 	flash_mat.albedo_color = flash_color
 	flash_tween = create_tween()
-	flash_tween.tween_property(flash_mat, "albedo_color", base_color, 0.15)
+	flash_tween.tween_property(flash_mat, "albedo_color:a", 0.0, 0.5)
 
 func die() -> void:
 	state = State.DEAD
 	velocity = Vector3.ZERO
 	$CollisionShape3D.set_deferred("disabled", true)
+	anim.play(anim_death, 0.1)
 	await get_tree().create_timer(3.0).timeout
 	queue_free()
 	
@@ -98,7 +119,8 @@ func face(dir: Vector3, delta: float) -> void:
 	
 func attack() -> void :
 	attack_timer = attack_cooldown
-	player.take_damage(attack_damage)
+	hit_timer = attack_hit_delay
+	anim.play(anim_attack,0.1)
 	
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD:
@@ -106,6 +128,8 @@ func _physics_process(delta: float) -> void:
 	if player == null:
 		player = get_tree().get_first_node_in_group("player") as Player
 	if player == null or player.is_dead:
+		if anim.current_animation != anim_attack:
+			play_anim(anim_idle)
 		return
 	if stagger_timer > 0.0:
 		stagger_timer -= delta
@@ -115,11 +139,10 @@ func _physics_process(delta: float) -> void:
 		velocity.y = -2.0 if is_on_floor() else velocity.y + GRAVITY * delta
 		move_and_slide()
 		return
-	attack_timer = max(attack_timer - delta, 0.0)
-	if player == null:
-		player = get_tree().get_first_node_in_group("player") as Player
-	if player == null or player.is_dead:
-		return
+	if hit_timer > 0.0:
+		hit_timer -= delta
+		if hit_timer <= 0.0 and global_position.distance_to(player.global_position) <= attack_range * 1.2 and can_see_player():
+			player.take_damage(attack_damage)
 	attack_timer = max(attack_timer - delta, 0.0)
 	
 	var to_player = player.global_position - global_position
@@ -161,12 +184,17 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_dir.x * move_speed
 		velocity.z = move_dir.z * move_speed
 	if state == State.CHASE:
-		face(dir, delta)
+		face(move_dir, delta)
 	elif state == State.ATTACK:
-		face(move_dir,delta)
+		face(dir,delta)
 	if state == State.ATTACK and attack_timer <= 0.0 and can_see_player():
 		attack()
 		
+	if state == State.CHASE:
+		play_anim(anim_walk if move_dir != Vector3.ZERO else anim_idle)
+	elif  anim.current_animation != anim_attack:
+		play_anim(anim_idle)
+	
 	if is_on_floor():
 		velocity.y = -2
 	else:

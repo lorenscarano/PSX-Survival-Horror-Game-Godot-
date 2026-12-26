@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://38kk0j7woqta"]
 
 [ext_resource type="Script" uid="uid://cblhj6l3qobpj" path="res://Scripts/zombie.gd" id="1_1q21k"]
+[ext_resource type="PackedScene" uid="uid://cafp6u362wu60" path="res://FreeModels/LowPolyLanka_PSX_Infected_FREE_Sample_v1.0/LowPolyLanka_PSX_Infected_FREE_Sample_v1.0/Models/PSX_Infected_TukTukDriver/PSX_Infected_TukTukDriver.fbx" id="2_eitqa"]
+[ext_resource type="AnimationLibrary" uid="uid://dpvcl1veg5ggn" path="res://FreeModels/LowPolyLanka_PSX_Infected_FREE_Sample_v1.0/Zombie Attack.fbx" id="3_udrxp"]
+[ext_resource type="AnimationLibrary" uid="uid://judhlwkv1otm" path="res://FreeModels/LowPolyLanka_PSX_Infected_FREE_Sample_v1.0/Zombie Dying.fbx" id="4_saoa5"]
+[ext_resource type="AnimationLibrary" uid="uid://b1wiajut8k55n" path="res://FreeModels/LowPolyLanka_PSX_Infected_FREE_Sample_v1.0/Zombie Idle.fbx" id="5_ogybo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u5bk5"]
+radius = 0.3779297
+height = 1.9306641
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_24ett"]
 albedo_color = Color(0.2901961, 0.47843137, 0.22745098, 1)
@@ -16,13 +22,70 @@ script = ExtResource("1_1q21k")
 stagger_time = 0.08
 knockback_strength = 3.5
 
+[node name="PSX_Infected_TukTukDriver" parent="." unique_id=1814098879 instance=ExtResource("2_eitqa")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, -1.4020967, -0.00069749355)
+
+[node name="PSX_Infected_TukTukDriver_Rig" parent="PSX_Infected_TukTukDriver" index="0" unique_id=160872148]
+transform = Transform3D(0.98901427, 0.14748482, -0.009947518, -0.013575933, 0.1576366, 0.9874038, 0.14719519, -0.9764214, 0.1579071, 0.0031032916, -0.0016366486, -0.16571635)
+
+[node name="Skeleton3D" parent="PSX_Infected_TukTukDriver/PSX_Infected_TukTukDriver_Rig" index="0" unique_id=1158145145]
+bones/0/rotation = Quaternion(0.7064338, 0.03084356, 0.030843562, 0.7064338)
+bones/1/rotation = Quaternion(0.15717244, 1.0408341e-17, 4.7152177e-10, 0.98757124)
+bones/2/position = Vector3(0, 0.1403568, -8.591133e-09)
+bones/2/rotation = Quaternion(0.034152724, -2.038274e-09, 4.9986054e-10, 0.99941665)
+bones/3/position = Vector3(0, 0.21999991, 0)
+bones/3/rotation = Quaternion(-9.030782e-09, 1.5729207e-09, -0.04361939, 0.99904823)
+bones/4/rotation = Quaternion(0.10374937, -0.01273884, -0.12120176, 0.9871089)
+bones/5/position = Vector3(0.04, 0.20999992, -0.01)
+bones/5/rotation = Quaternion(-0.43143284, -0.55102104, -0.49802953, 0.5120626)
+bones/6/rotation = Quaternion(-0.5115326, -0.60215336, 0.3343108, 0.5137918)
+bones/6/scale = Vector3(0.9999999, 1, 0.9999999)
+bones/7/position = Vector3(-2.2506914e-08, 0.29171917, -1.6830626e-09)
+bones/7/rotation = Quaternion(-0.41534507, -0.045115516, -0.025863871, 0.90817624)
+bones/7/scale = Vector3(0.9999998, 0.99999994, 0.9999999)
+bones/8/position = Vector3(1.6622094e-08, 0.26153386, -2.5809367e-08)
+bones/8/rotation = Quaternion(-0.1623784, -0.017421655, -0.005202693, 0.9865611)
+bones/8/scale = Vector3(1, 0.99999994, 0.9999998)
+bones/9/position = Vector3(-0.04, 0.20999992, -0.01)
+bones/9/rotation = Quaternion(-0.45115396, 0.5330133, 0.48042837, 0.5306087)
+bones/10/rotation = Quaternion(-0.51092505, 0.5484857, -0.40198642, 0.5258575)
+bones/10/scale = Vector3(0.9999999, 1, 0.9999999)
+bones/11/position = Vector3(2.2506914e-08, 0.29171917, -1.6830626e-09)
+bones/11/rotation = Quaternion(-0.33526435, 0.038150866, 0.018110776, 0.9411772)
+bones/11/scale = Vector3(0.9999998, 0.99999994, 0.9999999)
+bones/12/position = Vector3(-1.6622094e-08, 0.26153386, -2.5809367e-08)
+bones/12/rotation = Quaternion(-0.1623784, 0.017421652, 0.005202691, 0.9865611)
+bones/12/scale = Vector3(1, 0.99999994, 0.9999998)
+bones/13/rotation = Quaternion(0.98983115, 0.0065980074, 0.0050627617, 0.14200439)
+bones/13/scale = Vector3(0.99999994, 1.0000001, 1.0000001)
+bones/14/position = Vector3(1.75556e-09, 0.43014523, -6.4020406e-10)
+bones/14/rotation = Quaternion(0.09943685, -0.005341037, 0.00637489, 0.9950092)
+bones/15/position = Vector3(-3.4313308e-10, 0.42107007, -1.8230251e-09)
+bones/15/rotation = Quaternion(-0.6260634, -8.805264e-09, -4.796234e-10, 0.7797722)
+bones/15/scale = Vector3(1, 0.99999994, 1)
+bones/16/rotation = Quaternion(0.9909235, -0.0049615093, -0.0066745034, -0.13416977)
+bones/16/scale = Vector3(0.99999994, 1.0000001, 1.0000001)
+bones/17/position = Vector3(-1.75556e-09, 0.43014523, -6.4020406e-10)
+bones/17/rotation = Quaternion(0.23482753, 0.004417233, -0.0070465445, 0.97200155)
+bones/18/position = Vector3(3.4313308e-10, 0.42107007, -1.8230251e-09)
+bones/18/rotation = Quaternion(-0.35445875, -9.995183e-09, 1.4742284e-08, 0.93507165)
+bones/18/scale = Vector3(1, 0.99999994, 1)
+
+[node name="AnimationPlayer" parent="PSX_Infected_TukTukDriver" index="1" unique_id=404214457]
+"libraries/Zombie Attack" = ExtResource("3_udrxp")
+"libraries/Zombie Dying" = ExtResource("4_saoa5")
+"libraries/Zombie Idle" = ExtResource("5_ogybo")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1858836243]
-transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, 0)
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, -0.048535157, 0)
 shape = SubResource("CapsuleShape3D_u5bk5")
 debug_color = Color(0.1566461, 0.645121, 0, 0.41960785)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1074491308]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, 0)
+visible = false
 material_override = SubResource("StandardMaterial3D_24ett")
 mesh = SubResource("CapsuleMesh_u5bk5")
 surface_material_override/0 = SubResource("StandardMaterial3D_kddjp")
+
+[editable path="PSX_Infected_TukTukDriver"]

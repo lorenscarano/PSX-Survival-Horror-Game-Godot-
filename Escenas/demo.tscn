@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://d0b2ubpl0q8qd" path="res://Escenas/hud.tscn" id="5_csj6g"]
 [ext_resource type="Script" uid="uid://cj5lp8cjpdqq6" path="res://Scripts/hud.gd" id="6_cxff8"]
 [ext_resource type="PackedScene" uid="uid://kvbumrmrdbmb" path="res://Escenas/end_screen.tscn" id="7_2yacn"]
+[ext_resource type="PackedScene" uid="uid://826jng2cfsog" path="res://Escenas/pause_menu.tscn" id="7_ojs4r"]
 [ext_resource type="Script" uid="uid://i6tcxms40mpu" path="res://Scripts/end_screen.gd" id="8_jkvsl"]
 [ext_resource type="PackedScene" uid="uid://38kk0j7woqta" path="res://Escenas/zombie.tscn" id="9_kyyfh"]
 [ext_resource type="PackedScene" uid="uid://ct8p1od210a04" path="res://Escenas/pickup.tscn" id="10_pf1c6"]
@@ -109,14 +110,15 @@ mesh = SubResource("BoxMesh_u5bk5")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Entorno/Suelos/Suelo5" unique_id=1409294474]
 shape = SubResource("BoxShape3D_kddjp")
 
-[node name="Suelo6" type="StaticBody3D" parent="Entorno/Suelos" unique_id=1020326147]
-transform = Transform3D(0.655, 0, 0, 0, 1, 0, 0, 0, 1, -26.413754, -2.4257984, 9.673981)
+[node name="Suelo7" type="StaticBody3D" parent="Entorno/Suelos" unique_id=1000827082]
+transform = Transform3D(0.655, 0, 0, 0, 1, 0, 0, 0, 1, -26.085423, -2.4257984, 9.673981)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Entorno/Suelos/Suelo6" unique_id=2021029940]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28619123, 0)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entorno/Suelos/Suelo7" unique_id=984365948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5870849, -0.28619123, 0)
+material_override = ExtResource("3_ojs4r")
 mesh = SubResource("BoxMesh_u5bk5")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Entorno/Suelos/Suelo6" unique_id=1458437235]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entorno/Suelos/Suelo7" unique_id=452678888]
 shape = SubResource("BoxShape3D_kddjp")
 
 [node name="Suelo4" type="StaticBody3D" parent="Entorno/Suelos" unique_id=370235464]
@@ -169,6 +171,19 @@ transform = Transform3D(1.3800378, 0, 0, 0, 1, 0, 0, 0, 1, 0.04949951, 0.9831543
 shape = SubResource("BoxShape3D_u5bk5")
 debug_color = Color(0.5981989, 0.37120944, 1, 0.41960785)
 
+[node name="Pared29" type="StaticBody3D" parent="Entorno/Paredes" unique_id=1635723869]
+transform = Transform3D(1, 0, 0, 0, 1.475, 0, 0, 0, 1, -2.2658482, -0.10583287, 6.8343678)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entorno/Paredes/Pared29" unique_id=1915377399]
+transform = Transform3D(1.3800378, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1, 0)
+material_override = ExtResource("3_87rg5")
+mesh = SubResource("PlaneMesh_u5bk5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entorno/Paredes/Pared29" unique_id=843816261]
+transform = Transform3D(1.3800378, 0, 0, 0, 1, 0, 0, 0, 1, 0.04949951, 0.9831543, 0.011872053)
+shape = SubResource("BoxShape3D_u5bk5")
+debug_color = Color(0.5981989, 0.37120944, 1, 0.41960785)
+
 [node name="Pared2" type="StaticBody3D" parent="Entorno/Paredes" unique_id=2031925069]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1.475, 0, 1.509958e-07, 0, -1, 0.57443535, -0.10583287, -12.371208)
 
@@ -178,6 +193,19 @@ mesh = SubResource("PlaneMesh_u5bk5")
 surface_material_override/0 = ExtResource("3_87rg5")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Entorno/Paredes/Pared2" unique_id=2013985175]
+transform = Transform3D(1.3800378, 0, 0, 0, 1, 0, 0, 0, 1, 0.04949951, 0.9831543, 0.011872053)
+shape = SubResource("BoxShape3D_u5bk5")
+debug_color = Color(0.5981989, 0.37120944, 1, 0.41960785)
+
+[node name="Pared28" type="StaticBody3D" parent="Entorno/Paredes" unique_id=2034009590]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1.475, 0, 1.509958e-07, 0, -1, -2.1579425, -0.10583287, -12.371208)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entorno/Paredes/Pared28" unique_id=2006922512]
+transform = Transform3D(1.3800378, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 2.4514396e-15, 1, -0.18964481)
+mesh = SubResource("PlaneMesh_u5bk5")
+surface_material_override/0 = ExtResource("3_87rg5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entorno/Paredes/Pared28" unique_id=133713139]
 transform = Transform3D(1.3800378, 0, 0, 0, 1, 0, 0, 0, 1, 0.04949951, 0.9831543, 0.011872053)
 shape = SubResource("BoxShape3D_u5bk5")
 debug_color = Color(0.5981989, 0.37120944, 1, 0.41960785)
@@ -660,6 +688,8 @@ debug_color = Color(0.90600157, 0.13804552, 0.6623147, 1)
 [node name="BtnSalida" parent="InventoryMenu/Fondo/Margen/Raiz/Derecha" parent_id_path=PackedInt32Array(1407387221, 1525600852) index="0" unique_id=445762434]
 text = "SALIR"
 
+[node name="PauseMenu" parent="." unique_id=1516724124 instance=ExtResource("7_ojs4r")]
+
 [node name="HUD" parent="." unique_id=11680840 instance=ExtResource("5_csj6g")]
 script = ExtResource("6_cxff8")
 
@@ -774,6 +804,22 @@ spot_angle = 180.0
 
 [node name="SpotLight3D9" type="SpotLight3D" parent="Luces" unique_id=1940368743]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.385117, 4.4750476, -3.7003036)
+light_color = Color(0.8848981, 0.8848981, 0.525045, 1)
+light_energy = 0.345
+spot_range = 9.481
+spot_attenuation = -0.57
+spot_angle = 180.0
+
+[node name="SpotLight3D10" type="SpotLight3D" parent="Luces" unique_id=1198988097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.19189, 4.4750476, 4.5600066)
+light_color = Color(0.8848981, 0.8848981, 0.525045, 1)
+light_energy = 0.345
+spot_range = 9.481
+spot_attenuation = -0.57
+spot_angle = 180.0
+
+[node name="SpotLight3D11" type="SpotLight3D" parent="Luces" unique_id=462549369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.19189, 4.4750476, -3.7003036)
 light_color = Color(0.8848981, 0.8848981, 0.525045, 1)
 light_energy = 0.345
 spot_range = 9.481

@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lejsn5wktqtk"
-path.s3tc="res://.godot/imported/cartuchos_escopeta.png-24c28f37e5bbfe1908b67968f2209721.s3tc.ctex"
+uid="uid://bav0qf7fgua5c"
+path.s3tc="res://.godot/imported/driver_A_shirt_body.png-8f1b00e1212433da70ff3434267a7a63.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Items/Iconos/cartuchos_escopeta.png"
-dest_files=["res://.godot/imported/cartuchos_escopeta.png-24c28f37e5bbfe1908b67968f2209721.s3tc.ctex"]
+source_file="res://FreeModels/LowPolyLanka_PSX_Infected_FREE_Sample_v1.0/LowPolyLanka_PSX_Infected_FREE_Sample_v1.0/Models/PSX_Infected_TukTukDriver/driver_A_shirt_body.png"
+dest_files=["res://.godot/imported/driver_A_shirt_body.png-8f1b00e1212433da70ff3434267a7a63.s3tc.ctex"]
 
 [params]
 
