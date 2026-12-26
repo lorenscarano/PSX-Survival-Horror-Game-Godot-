@@ -11,6 +11,10 @@ This project was made with [Godot 4](https://godotengine.org) and GDScript. The 
 2. Extract the `.zip` file
 3. Run the `.exe` file (Windows)
 
+## **Windows warning**
+Since the game isn't digitally signed, Windows SmartScreen may show "Windows protected your PC". 
+If you downloaded it from this repository's Releases page or [itch.io](https://mavroski.itch.io/resident-evil-prototype), click **More info** and then **Run anyway**.
+
 ## How to run the project
 1. Clone the source code to your device
 ```sh
